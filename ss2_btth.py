@@ -1,70 +1,53 @@
-import datetime
+patient_name = input("Nhập tên bệnh nhân: ")
+birth_year = int(input("Nhập năm sinh: "))
+sick_days = int(input("Nhập số ngày bị bệnh: "))
+body_temperature = float(input("Nhập nhiệt độ cơ thể (°C): "))
+examination_fee = float(input("Nhập chi phí khám (VND): "))
 
-# Lấy năm hiện tại
-current_year = datetime.datetime.now().year
+current_year = 2026
 
-# 1. Nhập thông tin bệnh nhân
-name = input("Nhập tên bệnh nhân: ")
-year_of_birth = int(input("Nhập năm sinh: "))
-days_sick = int(input("Nhập số ngày bị bệnh: "))
-temperature = float(input("Nhập nhiệt độ cơ thể (°C): "))
-cost = float(input("Nhập chi phí khám: "))
-
-# 2. Kiểm tra dữ liệu hợp lệ
-if not name:
-    print("Tên không được để trống")
-    exit()
-
-if year_of_birth < 1900 or year_of_birth > current_year:
-    print("Năm sinh không hợp lệ")
-    exit()
-
-if days_sick < 0:
-    print("Số ngày bị bệnh không hợp lệ")
-    exit()
-
-if temperature < 30 or temperature > 45:
-    print("Nhiệt độ không hợp lệ")
-    exit()
-
-if cost <= 0:
-    print("Chi phí khám không hợp lệ")
-    exit()
-
-# 3. Tính toán thông tin
-age = current_year - year_of_birth
-extra_fee = cost * 0.1
-total_cost = cost + extra_fee
-
-# 4. Phân loại tình trạng sức khỏe
-if temperature > 38 and days_sick > 3:
-    status = "Nguy hiểm"
-elif temperature > 38:
-    status = "Sốt cao"
-elif temperature > 37.5:
-    status = "Sốt nhẹ"
+if patient_name == "":
+    print("Lỗi: Tên bệnh nhân không được để trống!")
+elif birth_year < 1900 or birth_year > current_year:
+    print("Lỗi: Năm sinh không hợp lệ (phải từ 1900 đến 2026)!")
+elif sick_days < 0:
+    print("Lỗi: Số ngày bị bệnh phải lớn hơn hoặc bằng 0!")
+elif body_temperature < 30.0 or body_temperature > 45.0:
+    print("Lỗi: Nhiệt độ cơ thể không hợp lệ (phải từ 30 đến 45 độ C)!")
+elif examination_fee <= 0:
+    print("Lỗi: Chi phí khám phải lớn hơn 0!")
 else:
-    status = "Bình thường"
+    age = current_year - birth_year
+    surcharge = examination_fee * 0.1
+    total_fee = examination_fee + surcharge
 
-# 5. Đánh giá mức độ ưu tiên (nested if)
-if status == "Nguy hiểm":
-    if age > 60:
-        priority = "Cấp cứu"
+    if body_temperature > 38.0 and sick_days > 3:
+        health_status = "Nguy hiểm"
+    elif body_temperature > 38.0:
+        health_status = "Sốt cao"
+    elif body_temperature > 37.5:
+        health_status = "Sốt nhẹ"
     else:
-        priority = "Ưu tiên cao"
-else:
-    priority = "Bình thường"
+        health_status = "Bình thường"
 
-# 6. Đánh giá mức chi phí (toán tử 3 ngôi)
-cost_level = "Cao" if total_cost > 500000 else "Thấp"
+    if health_status == "Nguy hiểm":
+        if age > 60:
+            priority_level = "Cấp cứu"
+        else:
+            priority_level = "Ưu tiên cao"
+    else:
+        priority_level = "Bình thường"
 
-# 7. Hiển thị kết quả
-print("\n--- KẾT QUẢ ---")
-print(f"Tên: {name}")
-print(f"Tuổi: {age}")
-print(f"Nhiệt độ: {temperature:.1f} °C")
-print(f"Số ngày bệnh: {days_sick}")
-print(f"\nTình trạng: {status}")
-print(f"Mức độ ưu tiên: {priority}")
-print(f"\nTổng chi phí: {total_cost:.1f} VND")
-print(f"Mức chi phí: {cost_level}")
+    fee_level = "Cao" if total_fee > 500000 else "Thấp"
+
+    print("\n--- KẾT QUẢ ---")
+    print(f"Tên: {patient_name}")
+    print(f"Tuổi: {age}")
+    print(f"Nhiệt độ: {body_temperature} °C")
+    print(f"Số ngày bệnh: {sick_days}")
+    print("")
+    print(f"Tình trạng: {health_status}")
+    print(f"Mức độ ưu tiên: {priority_level}")
+    print("")
+    print(f"Tổng chi phí: {total_fee} VND")
+    print(f"Mức chi phí: {fee_level}")
